@@ -25,7 +25,9 @@ export const sv: LocaleData = {
   },
   info: {
     purposes: [/ändamål/iu],
-    "third-parties": [/\btredje\s+part/i, /samarbetspartner/i, /\bvåra\s+partners/i],
+    // "våra partners", also with the count Sourcepoint inserts ("våra 47 partners").
+    // Not a bare "partners": the vocab is aggregated across locales, so that would match English too.
+    "third-parties": [/\btredje\s+part/i, /samarbetspartner/i, /\bvåra\s+(?:\d+\s+)?partners/i],
     withdrawal: [
       /(?<![\p{L}\p{M}])ändra(r|s)?(?![\p{L}\p{M}])/iu,
       /(?<![\p{L}\p{M}])återkall/iu,
