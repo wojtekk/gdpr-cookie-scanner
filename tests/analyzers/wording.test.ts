@@ -271,6 +271,14 @@ describe("Swedish consent wording", () => {
   });
 
   it.each([
+    "Genom att acceptera cookies godkänner du att Vend och våra 47 partners kan använda cookies",
+    "Vend och våra 5 partners kan använda cookies",
+  ])("finds partners with a count in between ('%s')", (text) => {
+    const result = analyzeModalText(text);
+    expect(result.missingInfo).not.toContain("third-parties");
+  });
+
+  it.each([
     "Vi använder cookies",
     "Vi använder cookies. Andra cookies är nödvändiga för att webbplatsen ska fungera.",
   ])("reports all three concepts missing for '%s'", (text) => {
