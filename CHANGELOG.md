@@ -1,5 +1,11 @@
 # @slashgear/gdpr-cookie-scanner
 
+## 3.10.1
+
+### Patch Changes
+
+- fc060da: Swedish third-parties check now matches "våra 47 partners". Sourcepoint inserts the partner count between "våra" and "partners", which the adjacent-words pattern missed, so Blocket was wrongly reported as missing "third-parties".
+
 ## 3.10.0
 
 ### Minor Changes
